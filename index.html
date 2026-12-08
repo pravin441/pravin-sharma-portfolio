@@ -3,531 +3,1031 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Pravin Sharma is a Full Stack Developer (MERN) from Surat, Gujarat, India. BCA student building web applications with MongoDB, Express.js, React and Node.js." />
-  <meta name="theme-color" content="#0a0d17" />
-  <title>Pravin Sharma | Full Stack Developer (MERN)</title>
+  <title>Pravin Sharma | Frontend &amp; MERN Stack Developer</title>
+  <meta name="description" content="Portfolio of Pravin Sharma — BCA student, Frontend Developer, and MERN Stack Developer from Surat, Gujarat, India. Explore projects like StudySphere and VendorVerify." />
+  <meta name="author" content="Pravin Sharma" />
+  <meta name="theme-color" content="#080B14" />
+
+  <!-- Open Graph & Social Metadata -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Pravin Sharma | Frontend & MERN Stack Developer" />
+  <meta property="og:description" content="BCA student and Full Stack Developer (MERN) building responsive, full-stack web applications with React, Node.js, Express.js, and MongoDB." />
+  <meta property="og:image" content="assets/images/1.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Pravin Sharma | Frontend & MERN Stack Developer" />
+  <meta name="twitter:description" content="BCA student and Full Stack Developer (MERN) from Surat, India." />
+
+  <!-- SVG Favicon -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%238B5CF6'/%3E%3Cstop offset='100%25' stop-color='%2306B6D4'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='white' font-family='system-ui,sans-serif' font-weight='700' font-size='28'%3EPS%3C/text%3E%3C/svg%3E" />
+
+  <!-- Apply saved or system theme before first paint to prevent flash -->
   <script>
-    /* Apply saved or system theme before first paint to avoid a flash */
     (function () {
       var d = document.documentElement;
       d.classList.add("js");
       var t = null;
       try { t = localStorage.getItem("theme"); } catch (e) {}
-      if (t !== "light" && t !== "dark") t = window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
+      if (t !== "light" && t !== "dark") {
+        t = window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
+      }
       d.setAttribute("data-theme", t);
+      var m = document.querySelector('meta[name="theme-color"]');
+      if (m) m.setAttribute("content", t === "light" ? "#F8FAFC" : "#080B14");
     })();
   </script>
+
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Sora:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Sora:wght@600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-  <!-- Icon sprite (referenced with <use href="#i-name">) -->
-  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
-    <symbol id="i-braces" viewBox="0 0 24 24"><path d="M8 3H7a2 2 0 0 0-2 2v5a2 2 0 0 1-2 2 2 2 0 0 1 2 2v5a2 2 0 0 0 2 2h1"/><path d="M16 21h1a2 2 0 0 0 2-2v-5a2 2 0 0 1 2-2 2 2 0 0 1-2-2V5a2 2 0 0 0-2-2h-1"/></symbol>
-    <symbol id="i-code" viewBox="0 0 24 24"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></symbol>
-    <symbol id="i-server" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="8" rx="2"/><rect x="2" y="13" width="20" height="8" rx="2"/><line x1="6" y1="7" x2="6.01" y2="7"/><line x1="6" y1="17" x2="6.01" y2="17"/></symbol>
-    <symbol id="i-db" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14a9 3 0 0 0 18 0V5"/><path d="M3 12a9 3 0 0 0 18 0"/></symbol>
-    <symbol id="i-branch" viewBox="0 0 24 24"><line x1="6" y1="3" x2="6" y2="15"/><circle cx="18" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M18 9a9 9 0 0 1-9 9"/></symbol>
-    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></symbol>
-    <symbol id="i-users" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></symbol>
-    <symbol id="i-compass" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></symbol>
-    <!-- NEW icons for Module 02 sections -->
-    <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></symbol>
-    <symbol id="i-qr" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM20 14v.01M14 20h3M20 17v4"/></symbol>
-    <symbol id="i-download" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></symbol>
-    <symbol id="i-ext" viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></symbol>
+  <!-- Inline SVG Sprite -->
+  <svg width="0" height="0" style="position:absolute;overflow:hidden" aria-hidden="true" focusable="false">
     <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></symbol>
     <symbol id="i-moon" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></symbol>
+    <symbol id="i-arrow-right" viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></symbol>
+    <symbol id="i-arrow-up" viewBox="0 0 24 24"><line x1="12" y1="19" x2="12" y2="5"/><polyline points="5 12 12 5 19 12"/></symbol>
+    <symbol id="i-ext" viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></symbol>
+    <symbol id="i-github" viewBox="0 0 24 24"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></symbol>
+    <symbol id="i-linkedin" viewBox="0 0 24 24"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></symbol>
+    <symbol id="i-code" viewBox="0 0 24 24"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></symbol>
+    <symbol id="i-layout" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="9" y1="21" x2="9" y2="9"/></symbol>
+    <symbol id="i-server" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="8" rx="2"/><rect x="2" y="13" width="20" height="8" rx="2"/><line x1="6" y1="7" x2="6.01" y2="7"/><line x1="6" y1="17" x2="6.01" y2="17"/></symbol>
+    <symbol id="i-sparkles" viewBox="0 0 24 24"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/></symbol>
+    <symbol id="i-db" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14a9 3 0 0 0 18 0V5"/><path d="M3 12a9 3 0 0 0 18 0"/></symbol>
+    <symbol id="i-wrench" viewBox="0 0 24 24"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></symbol>
+    <symbol id="i-briefcase" viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></symbol>
     <symbol id="i-cap" viewBox="0 0 24 24"><path d="M22 10 12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 2 9 2 12 0v-5"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></symbol>
+    <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></symbol>
+    <symbol id="i-qr" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM20 14v.01M14 20h3M20 17v4"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></symbol>
+    <symbol id="i-repo" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/><line x1="9" y1="7" x2="16" y2="7"/></symbol>
+    <symbol id="i-compass" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></symbol>
   </svg>
 
-  <a class="skip-link" href="#main">Skip to content</a>
+  <!-- Ambient Background & Scroll Progress -->
+  <div class="ambient-bg" aria-hidden="true">
+    <div class="ambient-orb ambient-orb-1"></div>
+    <div class="ambient-orb ambient-orb-2"></div>
+  </div>
 
-  <header class="navbar">
+  <div class="scroll-progress" aria-hidden="true">
+    <div class="scroll-progress-bar" id="scroll-progress-bar"></div>
+  </div>
+
+  <div class="cursor-follower" id="cursor-follower" aria-hidden="true"></div>
+
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <!-- NAVBAR -->
+  <header class="navbar" id="navbar">
     <nav class="nav-container" aria-label="Main navigation">
-      <a href="#home" class="logo">Pravin<span>.</span></a>
+      <a href="#home" class="logo" aria-label="Pravin Sharma Home">
+        <span class="logo-mark" aria-hidden="true">PS</span>
+        <span class="logo-text">Pravin<span>.</span></span>
+      </a>
 
-            <ul class="nav-links" id="nav-menu">
-        <li><a href="#home">Home</a></li>
+      <ul class="nav-links" id="nav-menu">
+        <li><a href="#home" class="active">Home</a></li>
         <li><a href="#about">About</a></li>
         <li><a href="#skills">Skills</a></li>
-        <li><a href="#experience">Experience</a></li>
         <li><a href="#projects">Projects</a></li>
-        <li><a href="#education">Education</a></li>
+        <li><a href="#experience">Experience</a></li>
         <li><a href="#contact">Contact</a></li>
+        <li class="mobile-resume-item">
+          <a href="assets/resume/Pravin_Resume.pdf" class="btn btn-primary" download="Pravin_Sharma_Resume.pdf" data-resume-download>
+            <svg class="icon icon-sm" aria-hidden="true"><use href="#i-download"/></svg>
+            Download Resume
+          </a>
+        </li>
       </ul>
 
       <div class="nav-actions">
+        <a href="assets/resume/Pravin_Resume.pdf" class="btn btn-secondary nav-resume-btn" download="Pravin_Sharma_Resume.pdf" data-resume-download>
+          <svg class="icon icon-sm" aria-hidden="true"><use href="#i-download"/></svg>
+          Resume
+        </a>
         <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to light theme">
           <svg class="icon icon-sun" aria-hidden="true"><use href="#i-sun"/></svg>
           <svg class="icon icon-moon" aria-hidden="true"><use href="#i-moon"/></svg>
         </button>
         <button class="nav-toggle" id="nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="nav-menu">
-        <span></span><span></span><span></span>
-      </button>
+          <span></span><span></span><span></span>
+        </button>
       </div>
     </nav>
   </header>
 
   <main id="main">
-
-    <!-- HOME -->
+    <!-- HERO SECTION -->
     <section id="home" class="hero">
-      <div class="container bento hero-bento">
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <div class="status-badge hero-stagger">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span>Interning at Codomax Digital Solutions &middot; Open to Opportunities</span>
+          </div>
 
-        <div class="tile tile-intro">
-          <p class="eyebrow">Hello, I'm</p>
-          <h1>Pravin <span class="gradient-text">Sharma</span></h1>
-          <p class="hero-title">Full Stack Developer (MERN)</p>
-          <p class="hero-intro">
-            I build web applications end to end with MongoDB, Express.js, React
-            and Node.js, from the interface users see to the APIs and database
-            behind it.
+          <p class="hero-greeting hero-stagger">Hello, I'm</p>
+          <h1 class="hero-title hero-stagger">Pravin <span class="gradient-text">Sharma</span></h1>
+          <p class="hero-role hero-stagger">
+            Frontend Developer <span class="hero-role-sep">/</span> MERN Stack Developer
           </p>
-          <p class="hero-support">
-            BCA student in Surat. Built StudySphere, a learning and assignment
-            platform, and completed a five-week full-stack internship at Civora Nexus.
+          <p class="hero-desc hero-stagger">
+            I design and build full-stack web applications from clean, responsive React interfaces to structured Node.js, Express.js, and MongoDB backends.
           </p>
-          <div class="hero-actions">
-            <a href="#contact" class="btn btn-primary">Get in Touch</a>
-            <a href="https://github.com/pravin441" class="btn btn-outline" target="_blank" rel="noopener">View GitHub</a>
-            <!-- Put your PDF at assets/Pravin_Sharma_Resume.pdf -->
-            <a href="assets/Pravin_Sharma_Resume.pdf" class="btn btn-outline" download="Pravin_Sharma_Resume.pdf"><svg class="icon icon-btn" aria-hidden="true"><use href="#i-download"/></svg>Download Resume</a>
+
+          <div class="hero-actions hero-stagger">
+            <a href="#projects" class="btn btn-primary">
+              View Projects
+              <svg class="icon icon-sm" aria-hidden="true"><use href="#i-arrow-right"/></svg>
+            </a>
+            <a href="#contact" class="btn btn-secondary">Contact Me</a>
+            <a href="assets/resume/Pravin_Resume.pdf" class="btn btn-ghost" download="Pravin_Sharma_Resume.pdf" data-resume-download>
+              <svg class="icon icon-sm" aria-hidden="true"><use href="#i-download"/></svg>
+              Resume
+            </a>
+          </div>
+
+          <div class="hero-meta-row hero-stagger">
+            <div class="hero-socials">
+              <a href="https://github.com/pravin441" class="social-pill" target="_blank" rel="noopener noreferrer">
+                <svg class="icon icon-sm" aria-hidden="true"><use href="#i-github"/></svg>
+                GitHub
+              </a>
+              <a href="https://www.linkedin.com/in/pravin-sharma-9a2817315/" class="social-pill" target="_blank" rel="noopener noreferrer">
+                <svg class="icon icon-sm" aria-hidden="true"><use href="#i-linkedin"/></svg>
+                LinkedIn
+              </a>
+            </div>
+          </div>
+
+          <div class="hero-tech-badges hero-stagger" aria-label="Core technologies">
+            <span class="tech-mini-badge"><span class="tech-mini-dot" aria-hidden="true"></span>React.js</span>
+            <span class="tech-mini-badge"><span class="tech-mini-dot" aria-hidden="true"></span>Node.js</span>
+            <span class="tech-mini-badge"><span class="tech-mini-dot" aria-hidden="true"></span>Express.js</span>
+            <span class="tech-mini-badge"><span class="tech-mini-dot" aria-hidden="true"></span>MongoDB</span>
+            <span class="tech-mini-badge"><span class="tech-mini-dot" aria-hidden="true"></span>JavaScript</span>
           </div>
         </div>
 
-        <div class="tile tile-photo">
-          <img src="assets/images/1.jpg" alt="Portrait of Pravin Sharma" width="400" height="500" />
+        <div class="hero-visual hero-stagger">
+          <span class="floating-chip floating-chip-top">
+            <svg class="icon icon-sm" aria-hidden="true"><use href="#i-code"/></svg>
+            MERN Architecture
+          </span>
+
+          <div class="dev-window" aria-label="Developer profile summary code preview">
+            <div class="dev-window-bar">
+              <div class="window-dots" aria-hidden="true">
+                <span></span><span></span><span></span>
+              </div>
+              <span class="window-filename">developer.config.js</span>
+            </div>
+            <pre class="dev-code"><code><span class="code-line"><span class="c-kw">const</span> <span class="c-fn">developer</span> = {</span>
+<span class="code-line">  name: <span class="c-str">"Pravin Sharma"</span>,</span>
+<span class="code-line">  role: <span class="c-str">"Full Stack Developer (MERN)"</span>,</span>
+<span class="code-line">  education: <span class="c-str">"BCA (Expected 2027)"</span>,</span>
+<span class="code-line">  location: <span class="c-str">"Surat, Gujarat, India"</span>,</span>
+<span class="code-line">  stack: [<span class="c-str">"React"</span>, <span class="c-str">"Node"</span>, <span class="c-str">"Express"</span>, <span class="c-str">"MongoDB"</span>],</span>
+<span class="code-line">  projects: [<span class="c-str">"StudySphere"</span>, <span class="c-str">"VendorVerify"</span>],</span>
+<span class="code-line">  openToWork: <span class="c-num">true</span></span>
+<span class="code-line">};</span></code></pre>
+            <div class="dev-window-footer">
+              <div class="dev-stat">
+                <span class="dev-stat-label">Degree</span>
+                <span class="dev-stat-value">BCA · 7.82 CGPA</span>
+              </div>
+              <div class="dev-stat">
+                <span class="dev-stat-label">Stack</span>
+                <span class="dev-stat-value">MERN &amp; SQL</span>
+              </div>
+              <div class="dev-stat">
+                <span class="dev-stat-label">Focus</span>
+                <span class="dev-stat-value">Web Apps</span>
+              </div>
+            </div>
+          </div>
+
+          <span class="floating-chip floating-chip-bottom">
+            <svg class="icon icon-sm" aria-hidden="true"><use href="#i-server"/></svg>
+            REST APIs &amp; Auth
+          </span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT ME SECTION -->
+    <section id="about" class="section section-alt">
+      <div class="container">
+        <header class="section-header reveal">
+          <span class="section-eyebrow">Introduction</span>
+          <h2 class="section-title">About <span class="gradient-text">Me</span></h2>
+          <p class="section-subtitle">
+            BCA student focused on building practical, user-centered web applications from frontend layout to backend persistence.
+          </p>
+        </header>
+
+        <div class="about-grid">
+          <aside class="card profile-card reveal">
+            <div class="profile-avatar-wrap">
+              <img src="assets/images/1.jpg" alt="Portrait of Pravin Sharma" width="400" height="420" loading="lazy" />
+            </div>
+            <div class="profile-identity">
+              <h3>Pravin Sharma</h3>
+              <p>Frontend &amp; MERN Stack Developer</p>
+            </div>
+            <div class="profile-quick-list">
+              <div class="profile-quick-item">
+                <span>Degree</span>
+                <strong>BCA (Third Year)</strong>
+              </div>
+              <div class="profile-quick-item">
+                <span>College</span>
+                <strong>SDJ International College</strong>
+              </div>
+              <div class="profile-quick-item">
+                <span>Graduation</span>
+                <strong>Expected 2027</strong>
+              </div>
+              <div class="profile-quick-item">
+                <span>Location</span>
+                <strong>Surat, Gujarat, India</strong>
+              </div>
+            </div>
+          </aside>
+
+          <div class="about-body">
+            <div class="card about-prose reveal">
+              <p>
+                I'm a third-year <strong>Bachelor of Computer Applications (BCA)</strong> student at <strong>SDJ International College (SDJICP)</strong> in Surat, Gujarat, with a strong focus on frontend and full-stack web development.
+              </p>
+              <p>
+                I enjoy building real-world projects end to end across the <strong>MERN stack</strong> — crafting responsive interfaces in <strong>React.js</strong>, structuring REST APIs and authentication in <strong>Node.js</strong> and <strong>Express.js</strong>, and designing clean data models with <strong>MongoDB</strong> and <strong>SQL</strong>.
+              </p>
+              <p>
+                My flagship personal project, <strong>StudySphere</strong>, streamlines how students and teachers manage assignments, deadlines, and file submissions. During my five-week remote Full Stack Developer internship at <strong>Civora Nexus</strong>, I contributed to <strong>VendorVerify</strong> (a Smart QR Authentication System), practiced daily Git/GitHub workflows, and iterated on modules from mentor reviews.
+              </p>
+              <p>
+                My development approach centers on breaking features cleanly into UI, API, and database layers while writing readable, maintainable code. Looking ahead, I aim to grow into a versatile full-stack engineer while exploring <strong>AI</strong> and <strong>mobile application development</strong>.
+              </p>
+            </div>
+
+            <div class="quick-facts-grid">
+              <div class="card card-interactive quick-fact-card reveal">
+                <p class="card-label">Academic Standing</p>
+                <p class="quick-fact-value">7.82 CGPA · BCA</p>
+                <p class="quick-fact-sub">SDJ International College, Surat</p>
+              </div>
+              <div class="card card-interactive quick-fact-card reveal">
+                <p class="card-label">Verified Internship</p>
+                <p class="quick-fact-value">Civora Nexus (5 Weeks)</p>
+                <p class="quick-fact-sub">Full Stack Developer Intern · Project FSD-117</p>
+              </div>
+              <div class="card card-interactive quick-fact-card reveal">
+                <p class="card-label">Current Role</p>
+                <p class="quick-fact-value">Codomax Digital Solutions</p>
+                <p class="quick-fact-sub">Web Development Intern</p>
+              </div>
+              <div class="card card-interactive quick-fact-card reveal">
+                <p class="card-label">Career Goal</p>
+                <p class="quick-fact-value">Frontend / Full-Stack Roles</p>
+                <p class="quick-fact-sub">Open to internships &amp; entry-level opportunities</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- WHAT I DO SECTION -->
+    <section id="services" class="section">
+      <div class="container">
+        <header class="section-header reveal">
+          <span class="section-eyebrow">Capabilities</span>
+          <h2 class="section-title">What I <span class="gradient-text">Do</span></h2>
+          <p class="section-subtitle">
+            Core engineering areas I practice across academic, internship, and personal projects.
+          </p>
+        </header>
+
+        <div class="services-grid">
+          <article class="card card-interactive service-card reveal">
+            <div class="service-icon-box" aria-hidden="true">
+              <svg class="icon"><use href="#i-code"/></svg>
+            </div>
+            <h3>Frontend Development</h3>
+            <p>
+              Building interactive, component-driven interfaces with React.js, semantic HTML5, modern CSS3, and modular JavaScript.
+            </p>
+          </article>
+
+          <article class="card card-interactive service-card reveal">
+            <div class="service-icon-box" aria-hidden="true">
+              <svg class="icon"><use href="#i-layout"/></svg>
+            </div>
+            <h3>Responsive Web Design</h3>
+            <p>
+              Designing fluid layouts using CSS Grid and Flexbox that adapt cleanly across desktop, tablet, and mobile viewports.
+            </p>
+          </article>
+
+          <article class="card card-interactive service-card reveal">
+            <div class="service-icon-box" aria-hidden="true">
+              <svg class="icon"><use href="#i-server"/></svg>
+            </div>
+            <h3>Full-Stack Web Development</h3>
+            <p>
+              Connecting React frontends to Node.js and Express.js REST APIs with MongoDB and SQL data persistence and user authentication.
+            </p>
+          </article>
+
+          <article class="card card-interactive service-card reveal">
+            <div class="service-icon-box" aria-hidden="true">
+              <svg class="icon"><use href="#i-sparkles"/></svg>
+            </div>
+            <h3>UI/UX Implementation</h3>
+            <p>
+              Translating product requirements into accessible, intuitive workflows with clean visual hierarchy, theme support, and micro-interactions.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- SKILLS & TECHNOLOGIES SECTION -->
+    <section id="skills" class="section section-alt">
+      <div class="container">
+        <header class="section-header reveal">
+          <span class="section-eyebrow">Tech Stack</span>
+          <h2 class="section-title">Skills &amp; <span class="gradient-text">Technologies</span></h2>
+          <p class="section-subtitle">
+            Technologies and engineering practices I actively work with across my projects.
+          </p>
+        </header>
+
+        <div class="skills-categories">
+          <!-- Frontend -->
+          <article class="card card-interactive skill-category-card reveal">
+            <div class="skill-cat-head">
+              <h3 class="skill-cat-title">
+                <span class="skill-cat-icon" aria-hidden="true"><svg class="icon"><use href="#i-code"/></svg></span>
+                Frontend
+              </h3>
+              <span class="badge">Core UI</span>
+            </div>
+            <div class="skill-items-grid">
+              <div class="skill-item">
+                <svg class="skill-svg" viewBox="0 0 24 24" aria-hidden="true"><path fill="#E34F26" d="M3 2l1.6 18L12 22l7.4-2L21 2H3zm14.3 5.8H8.8l.2 2.4h8.1l-.6 6.8-4.5 1.3-4.5-1.3-.3-3.4h2.3l.2 1.7 2.3.6 2.3-.6.3-2.9H6.9L6.3 5.4h11.2l-.2 2.4z"/></svg>
+                <span>HTML5</span>
+              </div>
+              <div class="skill-item">
+                <svg class="skill-svg" viewBox="0 0 24 24" aria-hidden="true"><path fill="#1572B6" d="M3 2l1.6 18L12 22l7.4-2L21 2H3zm14.1 5.8l-.2 2.3h-4.9v2.3h4.7l-.5 5.4-4.2 1.2-4.2-1.2-.3-3.1h2.2l.2 1.6 2.1.6 2.1-.6.2-2.4H7.7l-.2-2.2h4.5V7.8H7.3l-.2-2.4h10.2l-.2 2.4z"/></svg>
+                <span>CSS3</span>
+              </div>
+              <div class="skill-item">
+                <svg class="skill-svg" viewBox="0 0 24 24" aria-hidden="true"><rect width="20" height="20" x="2" y="2" rx="3" fill="#F7DF1E"/><path fill="#000" d="M13.3 17.5c.4.7.9 1.2 1.9 1.2.8 0 1.3-.4 1.3-.9 0-.7-.5-.9-1.4-1.3l-.5-.2c-1.4-.6-2.3-1.3-2.3-2.9 0-1.4 1.1-2.5 2.8-2.5 1.2 0 2.1.4 2.7 1.5l-1.5 1c-.3-.6-.7-.8-1.2-.8-.6 0-.9.3-.9.8 0 .5.3.8 1.2 1.2l.5.2c1.6.7 2.5 1.4 2.5 3 0 1.7-1.4 2.7-3.2 2.7-1.8 0-2.9-.8-3.5-2l1.6-1zm-6.1.2c.3.5.6.9 1.2.9.6 0 1-.2 1-1.2v-6.4h1.9v6.5c0 1.9-1.1 2.8-2.8 2.8-1.5 0-2.4-.8-2.8-1.7l1.5-.9z"/></svg>
+                <span>JavaScript</span>
+              </div>
+              <div class="skill-item">
+                <svg class="skill-svg" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="2.1" fill="#61DAFB"/><g fill="none" stroke="#61DAFB" stroke-width="1.3"><ellipse cx="12" cy="12" rx="9.5" ry="3.8"/><ellipse cx="12" cy="12" rx="9.5" ry="3.8" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="9.5" ry="3.8" transform="rotate(120 12 12)"/></g></svg>
+                <span>React.js</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Backend -->
+          <article class="card card-interactive skill-category-card reveal">
+            <div class="skill-cat-head">
+              <h3 class="skill-cat-title">
+                <span class="skill-cat-icon" aria-hidden="true"><svg class="icon"><use href="#i-server"/></svg></span>
+                Backend
+              </h3>
+              <span class="badge">APIs &amp; Auth</span>
+            </div>
+            <div class="skill-items-grid">
+              <div class="skill-item">
+                <svg class="skill-svg" viewBox="0 0 24 24" aria-hidden="true"><path fill="#339933" d="M12 2L3.5 6.9v10.2L12 22l8.5-4.9V6.9L12 2zm0 2.3l6.5 3.7v7.5L12 19.2l-6.5-3.7V8L12 4.3z"/><text x="12" y="14.5" text-anchor="middle" fill="#339933" font-size="7" font-weight="700" font-family="sans-serif">JS</text></svg>
+                <span>Node.js</span>
+              </div>
+              <div class="skill-item">
+                <svg class="skill-svg" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5" fill="none" stroke="currentColor" stroke-width="1.5"/><text x="12" y="15" text-anchor="middle" fill="currentColor" font-size="8" font-weight="700" font-family="monospace">ex</text></svg>
+                <span>Express.js</span>
+              </div>
+              <div class="skill-item">
+                <svg class="skill-svg" viewBox="0 0 24 24" fill="none" stroke="#06B6D4" stroke-width="2" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/><circle cx="6" cy="12" r="2" fill="#06B6D4"/></svg>
+                <span>REST APIs</span>
+              </div>
+              <div class="skill-item">
+                <svg class="skill-svg" viewBox="0 0 24 24" fill="none" stroke="#8B5CF6" stroke-width="2" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+                <span>Authentication</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Database -->
+          <article class="card card-interactive skill-category-card reveal">
+            <div class="skill-cat-head">
+              <h3 class="skill-cat-title">
+                <span class="skill-cat-icon" aria-hidden="true"><svg class="icon"><use href="#i-db"/></svg></span>
+                Database
+              </h3>
+              <span class="badge">Data Layer</span>
+            </div>
+            <div class="skill-items-grid">
+              <div class="skill-item">
+                <svg class="skill-svg" viewBox="0 0 24 24" aria-hidden="true"><path fill="#47A248" d="M12 2c.7 2.8 4.8 5.2 4.8 10.6 0 3.7-2.4 6.5-4.3 7.6-.2.1-.5.8-.5 1.8h-.5c0-1-.3-1.7-.5-1.8C9.1 19.1 6.7 16.3 6.7 12.6 6.7 7.2 10.8 4.8 12 2z"/></svg>
+                <span>MongoDB</span>
+              </div>
+              <div class="skill-item">
+                <svg class="skill-svg" viewBox="0 0 24 24" fill="none" stroke="#0891B2" stroke-width="1.8" aria-hidden="true"><ellipse cx="12" cy="6" rx="7.5" ry="2.8"/><path d="M4.5 6v12c0 1.5 3.4 2.8 7.5 2.8s7.5-1.3 7.5-2.8V6"/><path d="M4.5 12c0 1.5 3.4 2.8 7.5 2.8s7.5-1.3 7.5-2.8"/></svg>
+                <span>SQL</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Tools -->
+          <article class="card card-interactive skill-category-card reveal">
+            <div class="skill-cat-head">
+              <h3 class="skill-cat-title">
+                <span class="skill-cat-icon" aria-hidden="true"><svg class="icon"><use href="#i-wrench"/></svg></span>
+                Tools &amp; Workflow
+              </h3>
+              <span class="badge">Daily Stack</span>
+            </div>
+            <div class="skill-items-grid">
+              <div class="skill-item">
+                <svg class="skill-svg" viewBox="0 0 24 24" aria-hidden="true"><path fill="#F05032" d="M21.6 10.9l-8.5-8.5a1.5 1.5 0 0 0-2.2 0L9.1 4.2l2.3 2.3a1.8 1.8 0 0 1 2.2 2.2l2.2 2.2a1.8 1.8 0 1 1-1.1 1.1l-2.1-2.1v5.5a1.8 1.8 0 1 1-1.5-.1V9.7a1.8 1.8 0 0 1-1-2.4L7.9 5.1 2.4 10.6a1.5 1.5 0 0 0 0 2.2l8.5 8.5a1.5 1.5 0 0 0 2.2 0l8.5-8.5a1.5 1.5 0 0 0 0-1.9z"/></svg>
+                <span>Git</span>
+              </div>
+              <div class="skill-item">
+                <svg class="skill-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><use href="#i-github"/></svg>
+                <span>GitHub</span>
+              </div>
+              <div class="skill-item">
+                <svg class="skill-svg" viewBox="0 0 24 24" aria-hidden="true"><path fill="#007ACC" d="M17.6 2.3L9.4 9.8 5 6.4 3 7.4v9.2l2 1 4.4-3.4 8.2 7.5 3.4-1.6V3.9l-3.4-1.6zm0 4.9v9.6L12.1 12l5.5-4.8z"/></svg>
+                <span>VS Code</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Additional & Soft Skills -->
+          <article class="card skill-category-card skill-category-wide reveal">
+            <div class="skill-cat-head">
+              <h3 class="skill-cat-title">
+                <span class="skill-cat-icon" aria-hidden="true"><svg class="icon"><use href="#i-shield"/></svg></span>
+                Additional Engineering &amp; Soft Skills
+              </h3>
+            </div>
+            <div class="skill-items-grid">
+              <div class="skill-item">
+                <svg class="skill-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><use href="#i-qr"/></svg>
+                <span>QR Code Integration</span>
+              </div>
+              <div class="skill-item">
+                <svg class="skill-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><use href="#i-shield"/></svg>
+                <span>Security Basics</span>
+              </div>
+              <div class="skill-item"><span>Problem-solving</span></div>
+              <div class="skill-item"><span>Team Collaboration</span></div>
+              <div class="skill-item"><span>Communication</span></div>
+              <div class="skill-item"><span>Adaptability</span></div>
+            </div>
+          </article>
         </div>
 
-        <div class="tile tile-status">
-          <span class="status-dot" aria-hidden="true"></span>
+        <!-- Currently Exploring -->
+        <div class="card skill-exploring-row reveal">
           <div>
-            <p class="tile-label">Status</p>
-            <p class="status-text">Currently interning at Codomax Digital Solutions</p>
+            <p class="card-label">Currently Exploring</p>
+            <p class="skill-sub-note">Learning interests outside my core working stack.</p>
           </div>
-        </div>
-
-        <div class="tile tile-links">
-          <p class="tile-label">Find me on</p>
-          <a href="https://github.com/pravin441" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a>
-          <a href="https://www.linkedin.com/in/pravin-sharma-9a2817315/" target="_blank" rel="noopener">LinkedIn <span aria-hidden="true">↗</span></a>
-        </div>
-
-        <div class="tile tile-tech" aria-label="Technologies I work with">
-          <div class="marquee">
-            <ul class="marquee-track">
-              <li>JavaScript</li><li>HTML5</li><li>CSS3</li><li>React.js</li><li>Node.js</li><li>Express.js</li><li>MongoDB</li><li>SQL</li><li>Git</li><li>GitHub</li>
-            </ul>
-            <ul class="marquee-track" aria-hidden="true">
-              <li>JavaScript</li><li>HTML5</li><li>CSS3</li><li>React.js</li><li>Node.js</li><li>Express.js</li><li>MongoDB</li><li>SQL</li><li>Git</li><li>GitHub</li>
-            </ul>
+          <div class="exploring-tags">
+            <span class="badge"><svg class="icon icon-sm" aria-hidden="true"><use href="#i-compass"/></svg>AI</span>
+            <span class="badge"><svg class="icon icon-sm" aria-hidden="true"><use href="#i-compass"/></svg>Mobile App Development</span>
           </div>
-        </div>
-
-      </div>
-    </section>
-
-    <!-- ABOUT -->
-    <section id="about" class="section">
-      <div class="container">
-        <h2 class="section-title">About <span class="gradient-text">Me</span></h2>
-        <div class="tile about-text">
-          <p>
-            I'm a third-year BCA student at SDJ International College in Surat,
-            with a focus on full-stack web development. I work across the MERN
-            stack: React for the interface, Node.js and Express.js for the
-            server and REST APIs, and MongoDB for data.
-          </p>
-          <p>
-            My main project, StudySphere, is a platform where students and
-            teachers manage assignments, deadlines and submissions in one
-            place. I also completed a five-week remote Full Stack Developer
-            internship at Civora Nexus, where I worked on a QR-based
-            authentication system, used Git and GitHub daily, and applied
-            mentor feedback to project modules.
-          </p>
-          <p>
-            I like breaking a feature down into its interface, API and data
-            layers, and I'm currently exploring AI and mobile application
-            development to widen what I can build.
-          </p>
         </div>
       </div>
     </section>
 
-    <!-- EDUCATION (facts moved from the old About tiles) -->
-    <section id="education" class="section">
+    <!-- FEATURED PROJECTS SECTION -->
+    <section id="projects" class="section">
       <div class="container">
-        <h2 class="section-title">My <span class="gradient-text">Education</span></h2>
-        <div class="edu-grid">
-          <div class="tile edu-main">
-            <svg class="icon icon-lg" aria-hidden="true"><use href="#i-cap"/></svg>
+        <header class="section-header reveal">
+          <span class="section-eyebrow">Selected Work</span>
+          <h2 class="section-title">Featured <span class="gradient-text">Projects</span></h2>
+          <p class="section-subtitle">
+            Real web applications built independently and during my full-stack internship. Filter by technology or inspect implementation details.
+          </p>
+        </header>
+
+        <div class="projects-toolbar reveal">
+          <div class="filter-group" role="group" aria-label="Filter projects by technology">
+            <button type="button" class="filter-btn active" data-filter="all">All</button>
+            <button type="button" class="filter-btn" data-filter="react">React.js</button>
+            <button type="button" class="filter-btn" data-filter="node">Node.js</button>
+            <button type="button" class="filter-btn" data-filter="mongodb">MongoDB</button>
+            <button type="button" class="filter-btn" data-filter="rest">REST APIs</button>
+          </div>
+          <span class="projects-count" id="projects-count">Showing 2 of 2 projects</span>
+        </div>
+
+        <div class="projects-grid">
+          <!-- Project 1: StudySphere -->
+          <article class="card card-interactive project-card reveal" data-tech="react node express mongodb">
+            <div class="project-preview" aria-hidden="true">
+              <span class="project-badge-overlay">Personal Project</span>
+              <div class="project-preview-inner">
+                <div class="preview-topbar">
+                  <span class="preview-brand">
+                    <svg class="icon icon-sm" style="color:var(--accent-primary)"><use href="#i-book"/></svg>
+                    StudySphere
+                  </span>
+                  <span class="preview-pill">MERN Stack</span>
+                </div>
+                <div class="preview-body-grid">
+                  <div class="preview-widget">
+                    <span class="preview-widget-title">Role Access</span>
+                    <span class="preview-widget-val">Student &amp; Teacher</span>
+                    <span class="preview-status-tag">Active Portal</span>
+                  </div>
+                  <div class="preview-widget">
+                    <span class="preview-widget-title">Submissions</span>
+                    <span class="preview-widget-val">Deadlines &amp; Files</span>
+                    <span class="preview-status-tag">Status Tracked</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="project-content">
+              <div class="project-header">
+                <h3>StudySphere</h3>
+                <p class="project-subtitle">Student Learning and Assignment Management System</p>
+              </div>
+              <p class="project-desc">
+                A full-stack MERN platform bringing students and teachers together to manage assignments, instructions, deadlines, and file-upload submissions with live status tracking.
+              </p>
+              <ul class="project-tech-list" aria-label="Technologies used in StudySphere">
+                <li class="tech-tag">React.js</li>
+                <li class="tech-tag">Node.js</li>
+                <li class="tech-tag">Express.js</li>
+                <li class="tech-tag">MongoDB</li>
+              </ul>
+              <div class="project-actions">
+                <a href="https://github.com/pravin441/Studysphere" class="btn btn-primary btn-sm" target="_blank" rel="noopener noreferrer">
+                  <svg class="icon icon-sm" aria-hidden="true"><use href="#i-github"/></svg>
+                  GitHub Repo
+                </a>
+                <button type="button" class="btn btn-secondary btn-sm btn-disabled" aria-disabled="true" data-demo-unavailable="StudySphere">
+                  <svg class="icon icon-sm" aria-hidden="true"><use href="#i-ext"/></svg>
+                  Live Demo (Pending)
+                </button>
+                <button type="button" class="btn btn-ghost btn-sm" data-project-modal="studysphere">
+                  <svg class="icon icon-sm" aria-hidden="true"><use href="#i-info"/></svg>
+                  View Details
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Project 2: VendorVerify -->
+          <article class="card card-interactive project-card reveal" data-tech="rest auth qr">
+            <div class="project-preview" aria-hidden="true">
+              <span class="project-badge-overlay">Internship · Civora Nexus</span>
+              <div class="project-preview-inner">
+                <div class="preview-topbar">
+                  <span class="preview-brand">
+                    <svg class="icon icon-sm" style="color:var(--accent-secondary)"><use href="#i-qr"/></svg>
+                    VendorVerify
+                  </span>
+                  <span class="preview-pill">FSD-117</span>
+                </div>
+                <div class="preview-qr-layout">
+                  <div class="preview-qr-box">
+                    <svg class="icon icon-lg"><use href="#i-qr"/></svg>
+                  </div>
+                  <div class="preview-qr-lines">
+                    <span class="preview-widget-val">Smart QR Auth</span>
+                    <div class="preview-bar w-80"></div>
+                    <div class="preview-bar w-60"></div>
+                    <span class="preview-status-tag">API Verified</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="project-content">
+              <div class="project-header">
+                <h3>VendorVerify</h3>
+                <p class="project-subtitle">Smart QR Authentication System</p>
+              </div>
+              <p class="project-desc">
+                A QR-based vendor authentication web application developed during the five-week CivoraX Internship Program (Project ID: FSD-117), implementing QR workflows, user authentication, and REST APIs.
+              </p>
+              <ul class="project-tech-list" aria-label="Technologies used in VendorVerify">
+                <li class="tech-tag">QR Code Integration</li>
+                <li class="tech-tag">Authentication</li>
+                <li class="tech-tag">Backend Logic</li>
+                <li class="tech-tag">REST APIs</li>
+              </ul>
+              <div class="project-actions">
+                <button type="button" class="btn btn-secondary btn-sm btn-disabled" aria-disabled="true" data-repo-unavailable="VendorVerify">
+                  <svg class="icon icon-sm" aria-hidden="true"><use href="#i-github"/></svg>
+                  Internship Repo (Private)
+                </button>
+                <button type="button" class="btn btn-secondary btn-sm btn-disabled" aria-disabled="true" data-demo-unavailable="VendorVerify">
+                  <svg class="icon icon-sm" aria-hidden="true"><use href="#i-ext"/></svg>
+                  Live Demo (Pending)
+                </button>
+                <button type="button" class="btn btn-ghost btn-sm" data-project-modal="vendorverify">
+                  <svg class="icon icon-sm" aria-hidden="true"><use href="#i-info"/></svg>
+                  View Details
+                </button>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- EXPERIENCE & EDUCATION SECTION -->
+    <section id="experience" class="section section-alt">
+      <div class="container">
+        <header class="section-header reveal">
+          <span class="section-eyebrow">Journey</span>
+          <h2 class="section-title">Experience &amp; <span class="gradient-text">Education</span></h2>
+          <p class="section-subtitle">
+            Verified internship experience, academic milestones, and formal certifications.
+          </p>
+        </header>
+
+        <div class="timeline-grid">
+          <!-- Experience Column -->
+          <div>
+            <h3 class="timeline-col-title reveal">
+              <svg class="icon" style="color:var(--accent-primary)" aria-hidden="true"><use href="#i-briefcase"/></svg>
+              Internship Experience
+            </h3>
+            <div class="timeline" data-timeline>
+              <div class="timeline-track" aria-hidden="true"><div class="timeline-track-fill"></div></div>
+
+              <article class="card card-interactive timeline-item reveal">
+                <span class="timeline-dot timeline-dot-cyan" aria-hidden="true"></span>
+                <div class="timeline-head">
+                  <div>
+                    <h4>Web Development Intern</h4>
+                    <p class="timeline-org">Codomax Digital Solutions</p>
+                  </div>
+                  <span class="timeline-date">Current</span>
+                </div>
+                <ul class="timeline-bullets">
+                  <li>Currently interning in web development and building responsive frontend interfaces.</li>
+                  <li>Developed and refined this developer portfolio during the internship.</li>
+                </ul>
+              </article>
+
+              <article class="card card-interactive timeline-item reveal">
+                <span class="timeline-dot" aria-hidden="true"></span>
+                <div class="timeline-head">
+                  <div>
+                    <h4>Full Stack Developer Intern (Remote)</h4>
+                    <p class="timeline-org">Civora Nexus &middot; CivoraX Internship Program</p>
+                  </div>
+                  <span class="timeline-date">5 Jan 2026 – 11 Feb 2026</span>
+                </div>
+                <ul class="timeline-bullets">
+                  <li>Completed a five-week remote Full Stack Development internship.</li>
+                  <li>Worked on the VendorVerify Smart QR Authentication System (Project ID: FSD-117).</li>
+                  <li>Used Git and GitHub daily for version control (commit, push, and pull workflows).</li>
+                  <li>Submitted daily progress reports and implemented mentor feedback across project modules.</li>
+                  <li>Earned an official internship certificate and experience letter in 2026.</li>
+                </ul>
+              </article>
+            </div>
+          </div>
+
+          <!-- Education Column -->
+          <div id="education">
+            <h3 class="timeline-col-title reveal">
+              <svg class="icon" style="color:var(--accent-secondary)" aria-hidden="true"><use href="#i-cap"/></svg>
+              Education
+            </h3>
+            <div class="timeline" data-timeline>
+              <div class="timeline-track" aria-hidden="true"><div class="timeline-track-fill"></div></div>
+
+              <article class="card card-interactive timeline-item reveal">
+                <span class="timeline-dot timeline-dot-cyan" aria-hidden="true"></span>
+                <div class="timeline-head">
+                  <div>
+                    <h4>Bachelor of Computer Applications (BCA)</h4>
+                    <p class="timeline-org">SDJ International College (SDJICP), Surat</p>
+                  </div>
+                  <span class="timeline-date">Expected 2027</span>
+                </div>
+                <span class="timeline-score">CGPA: 7.82 &middot; Third Year</span>
+              </article>
+
+              <article class="card card-interactive timeline-item reveal">
+                <span class="timeline-dot" aria-hidden="true"></span>
+                <div class="timeline-head">
+                  <div>
+                    <h4>Higher Secondary Certificate (HSC, 12th)</h4>
+                    <p class="timeline-org">ColorTex English Medium School</p>
+                  </div>
+                  <span class="timeline-date">2024</span>
+                </div>
+                <span class="timeline-score">Score: 68%</span>
+              </article>
+
+              <article class="card card-interactive timeline-item reveal">
+                <span class="timeline-dot" aria-hidden="true"></span>
+                <div class="timeline-head">
+                  <div>
+                    <h4>Secondary School Certificate (SSC, 10th)</h4>
+                    <p class="timeline-org">ColorTex English Medium School</p>
+                  </div>
+                  <span class="timeline-date">2022</span>
+                </div>
+                <span class="timeline-score">Score: 65%</span>
+              </article>
+            </div>
+          </div>
+        </div>
+
+        <!-- Certification Highlight -->
+        <article class="card cert-banner reveal">
+          <div class="cert-info">
+            <div class="cert-icon" aria-hidden="true">
+              <svg class="icon"><use href="#i-shield"/></svg>
+            </div>
             <div>
-              <p class="tile-label">Degree</p>
-              <p class="fact">Bachelor of Computer Applications (BCA)</p>
-              <p class="edu-sub">SDJ International College, Surat</p>
+              <p class="card-label">Verified Certification</p>
+              <h4>CivoraX Internship Certificate and Experience Letter</h4>
+              <p>Civora Nexus Pvt. Ltd. &middot; Issued 2026</p>
             </div>
           </div>
-          <div class="tile">
-            <p class="tile-label">Expected graduation</p>
-            <p class="fact">2027</p>
-          </div>
-          <div class="tile">
-            <p class="tile-label">Current year</p>
-            <p class="fact">Third year</p>
-          </div>
-          <div class="tile">
-            <p class="tile-label">Location</p>
-            <p class="fact">Surat, Gujarat, India</p>
-          </div>
-        </div>
-        <div class="section-actions">
-          <a href="assets/Pravin_Sharma_Resume.pdf" class="btn btn-primary" download="Pravin_Sharma_Resume.pdf"><svg class="icon icon-btn" aria-hidden="true"><use href="#i-download"/></svg>Download Resume (PDF)</a>
-        </div>
-      </div>
-    </section>
-
-    <!-- SKILLS -->
-    <section id="skills" class="section">
-      <div class="container">
-        <h2 class="section-title">Technical <span class="gradient-text">Skills</span></h2>
-        <div class="skills-grid">
-
-          <article class="tile skill-tile">
-            <h3><svg class="icon" aria-hidden="true"><use href="#i-braces"/></svg>Language</h3>
-            <ul class="chips">
-              <li>JavaScript <span class="level">Intermediate</span></li>
-            </ul>
-          </article>
-
-          <article class="tile skill-tile">
-            <h3><svg class="icon" aria-hidden="true"><use href="#i-code"/></svg>Frontend</h3>
-            <ul class="chips">
-              <li>HTML5</li>
-              <li>CSS3</li>
-              <li>React.js <span class="level">Intermediate</span></li>
-            </ul>
-          </article>
-
-          <article class="tile skill-tile">
-            <h3><svg class="icon" aria-hidden="true"><use href="#i-server"/></svg>Backend</h3>
-            <ul class="chips">
-              <li>Node.js</li>
-              <li>Express.js</li>
-              <li>REST API Integration <span class="level">Basic</span></li>
-              <li>Authentication</li>
-            </ul>
-          </article>
-
-          <article class="tile skill-tile">
-            <h3><svg class="icon" aria-hidden="true"><use href="#i-db"/></svg>Database</h3>
-            <ul class="chips">
-              <li>MongoDB</li>
-              <li>SQL</li>
-            </ul>
-          </article>
-
-          <article class="tile skill-tile">
-            <h3><svg class="icon" aria-hidden="true"><use href="#i-branch"/></svg>Development Tools</h3>
-            <ul class="chips">
-              <li>Git</li>
-              <li>GitHub</li>
-              <li>Visual Studio Code</li>
-            </ul>
-          </article>
-
-          <article class="tile skill-tile">
-            <h3><svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg>Additional</h3>
-            <ul class="chips">
-              <li>QR Code Integration</li>
-              <li>Security Basics</li>
-            </ul>
-          </article>
-
-          <article class="tile skill-tile">
-            <h3><svg class="icon" aria-hidden="true"><use href="#i-users"/></svg>Soft Skills</h3>
-            <ul class="chips">
-              <li>Problem-solving</li>
-              <li>Team Collaboration</li>
-              <li>Communication</li>
-              <li>Adaptability</li>
-            </ul>
-          </article>
-
-          <article class="tile skill-tile tile-exploring">
-            <h3><svg class="icon" aria-hidden="true"><use href="#i-compass"/></svg>Currently Exploring</h3>
-            <ul class="chips">
-              <li>AI</li>
-              <li>Mobile App Development</li>
-            </ul>
-            <p class="note">Learning interests, not yet part of my working skill set.</p>
-          </article>
-
-        </div>
-      </div>
-    </section>
-
-    <!-- PROJECTS -->
-    <section id="projects" class="section">
-      <div class="container">
-        <h2 class="section-title">Featured <span class="gradient-text">Projects</span></h2>
-        <div class="projects-grid">
-
-          <article class="tile project-card">
-            <div class="project-head">
-              <svg class="icon icon-lg" aria-hidden="true"><use href="#i-book"/></svg>
-              <h3>StudySphere</h3>
-            </div>
-            <p class="project-desc">
-              A learning and assignment platform where students and teachers
-              manage assignments, deadlines and submissions in one place.
-            </p>
-            <!-- TODO: add your real tech stack, features and links for StudySphere -->
-            <ul class="chips">
-              <li>Assignments</li>
-              <li>Deadlines</li>
-              <li>Submissions</li>
-            </ul>
-            <div class="project-actions">
-              <!-- TODO: replace with the StudySphere repo URL, e.g. https://github.com/pravin441/studysphere -->
-              <a href="https://github.com/pravin441" class="btn btn-outline" target="_blank" rel="noopener">GitHub Repo</a>
-              <!-- Optional: add a Live Demo button only if StudySphere is deployed. Remove this comment and fill in the URL:
-              <a href="https://YOUR-LIVE-DEMO-URL" class="btn btn-primary" target="_blank" rel="noopener"><svg class="icon icon-btn" aria-hidden="true"><use href="#i-ext"/></svg>Live Demo</a>
-              -->
-            </div>
-          </article>
-
-          <article class="tile project-card">
-            <div class="project-head">
-              <svg class="icon icon-lg" aria-hidden="true"><use href="#i-qr"/></svg>
-              <h3>QR-Based Authentication</h3>
-            </div>
-            <p class="project-desc">
-              Built during my five-week remote Full Stack Developer internship at
-              Civora Nexus, with Git and GitHub used daily and mentor feedback
-              applied to each module.
-            </p>
-            <ul class="chips">
-              <li>QR Code Integration</li>
-              <li>Authentication</li>
-              <li>Git &amp; GitHub</li>
-            </ul>
-          </article>
-
-        </div>
-      </div>
-    </section>
-        <!-- EXPERIENCE -->
-    <section id="experience" class="section">
-      <div class="container">
-        <h2 class="section-title reveal">Internship <span class="gradient-text">Experience</span></h2>
-        <div class="timeline">
-          <article class="tile timeline-item reveal">
-            <div class="timeline-head">
-              <div>
-                <h3>Full Stack Developer Intern (Remote)</h3>
-                <p class="org">Civora Nexus &middot; CivoraX Internship Program</p>
-              </div>
-              <p class="date">5 Jan 2026 – 11 Feb 2026</p>
-            </div>
-            <ul class="bullets">
-              <li>Completed a five-week remote Full Stack Development internship.</li>
-              <li>Worked on the VendorVerify Smart QR Authentication System (Project ID: FSD-117).</li>
-              <li>Used Git and GitHub for version control, including commit, push and pull workflows.</li>
-              <li>Submitted daily progress reports.</li>
-              <li>Implemented mentor feedback on project modules.</li>
-              <li>Received an internship certificate and experience letter in 2026.</li>
-            </ul>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- PROJECTS -->
-    <section id="projects" class="section">
-      <div class="container">
-        <h2 class="section-title reveal">Featured <span class="gradient-text">Projects</span></h2>
-        <div class="projects-grid">
-
-          <article class="tile project-card reveal">
-            <p class="tile-label">Personal project</p>
-            <h3>StudySphere</h3>
-            <p class="project-sub">Student Learning and Assignment Management System</p>
-            <p class="project-text">
-              A MERN stack web platform where students and teachers manage academic
-              work in one place, bringing assignments, deadlines and submissions together.
-            </p>
-            <p class="tile-label">Key features</p>
-            <ul class="bullets">
-              <li>Separate student and teacher access</li>
-              <li>Assignment creation and management</li>
-              <li>Deadlines and assignment instructions</li>
-              <li>File-upload submissions</li>
-              <li>Deadline tracking</li>
-              <li>Submission status monitoring (submitted, pending, completed)</li>
-              <li>Responsive interface for desktop and mobile</li>
-            </ul>
-            <ul class="chips">
-              <li>MongoDB</li><li>Express.js</li><li>React.js</li><li>Node.js</li>
-            </ul>
-            <div class="project-actions">
-              <a class="btn btn-outline" href="https://github.com/pravin441/Studysphere" target="_blank" rel="noopener">GitHub Repository</a>
-            </div>
-          </article>
-
-          <article class="tile project-card reveal">
-            <p class="tile-label">Internship project &middot; Civora Nexus</p>
-            <h3>VendorVerify</h3>
-            <p class="project-sub">Smart QR Authentication System</p>
-            <p class="project-text">
-              A web application for QR-based vendor authentication, built during the
-              CivoraX Internship Program (Project ID: FSD-117).
-            </p>
-            <p class="tile-label">What I worked on</p>
-            <ul class="bullets">
-              <li>QR code integration</li>
-              <li>User authentication</li>
-              <li>Backend logic</li>
-              <li>REST API usage</li>
-            </ul>
-            <ul class="chips">
-              <li>QR Code Integration</li><li>Authentication</li><li>Backend Logic</li><li>REST APIs</li>
-            </ul>
-            <div class="project-actions">
-              <a class="btn btn-outline" href="#experience">See internship details</a>
-            </div>
-          </article>
-
-        </div>
-      </div>
-    </section>
-
-    <!-- EDUCATION AND CERTIFICATION -->
-    <section id="education" class="section">
-      <div class="container">
-        <h2 class="section-title reveal">Education &amp; <span class="gradient-text">Certification</span></h2>
-        <div class="timeline">
-          <article class="tile timeline-item reveal">
-            <div class="timeline-head">
-              <div>
-                <h3>Bachelor of Computer Applications (BCA)</h3>
-                <p class="org">SDJ International College (SDJICP)</p>
-              </div>
-              <p class="date">Expected 2027</p>
-            </div>
-            <p class="project-text">CGPA: 7.82</p>
-          </article>
-          <article class="tile timeline-item reveal">
-            <div class="timeline-head">
-              <div>
-                <h3>Higher Secondary Certificate (HSC)</h3>
-                <p class="org">ColorTex English Medium School</p>
-              </div>
-              <p class="date">2024</p>
-            </div>
-            <p class="project-text">68%</p>
-          </article>
-          <article class="tile timeline-item reveal">
-            <div class="timeline-head">
-              <div>
-                <h3>Secondary School Certificate (SSC)</h3>
-                <p class="org">ColorTex English Medium School</p>
-              </div>
-              <p class="date">2022</p>
-            </div>
-            <p class="project-text">65%</p>
-          </article>
-        </div>
-
-        <article class="tile cert-card reveal">
-          <svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg>
-          <div>
-            <p class="tile-label">Certification</p>
-            <h3>CivoraX Internship Certificate and Experience Letter</h3>
-            <p class="org">Civora Nexus Pvt. Ltd. &middot; 2026</p>
-          </div>
+          <a href="assets/resume/Pravin_Resume.pdf" class="btn btn-secondary btn-sm" download="Pravin_Sharma_Resume.pdf" data-resume-download>
+            <svg class="icon icon-sm" aria-hidden="true"><use href="#i-download"/></svg>
+            View in Resume
+          </a>
         </article>
       </div>
     </section>
 
-    <!-- RESUME -->
-    <section id="resume" class="section">
+    <!-- GITHUB ACTIVITY SECTION -->
+    <section id="github" class="section">
       <div class="container">
-        <div class="tile resume-card reveal">
-          <div>
-            <h2 class="section-title">My <span class="gradient-text">Resume</span></h2>
-            <p class="project-text">A one-page summary of my education, internship, projects and skills.</p>
+        <header class="section-header reveal">
+          <span class="section-eyebrow">Open Source &amp; Code</span>
+          <h2 class="section-title">GitHub <span class="gradient-text">Activity</span></h2>
+          <p class="section-subtitle">
+            Public profile and repository highlights from <a href="https://github.com/pravin441" target="_blank" rel="noopener noreferrer" style="color:var(--accent-secondary);text-decoration:underline">github.com/pravin441</a>.
+          </p>
+        </header>
+
+        <div class="github-shell">
+          <aside class="card github-profile-card reveal">
+            <div class="github-user-row">
+              <img id="gh-avatar" class="github-avatar" src="assets/images/1.jpg" alt="GitHub profile avatar for Pravin Sharma" width="54" height="54" loading="lazy" />
+              <div>
+                <h3 id="gh-name" style="font-family:var(--font-heading);font-size:1.1rem">Pravin Sharma</h3>
+                <p class="github-handle">@pravin441</p>
+              </div>
+            </div>
+            <p id="gh-bio" style="font-size:0.88rem;color:var(--text-secondary)">
+              BCA student &amp; Full Stack Developer (MERN) building web applications in Surat, India.
+            </p>
+            <div class="github-stats-row">
+              <div class="github-stat-box">
+                <div class="github-stat-num" id="gh-repos-count">--</div>
+                <div class="github-stat-lbl">Public Repos</div>
+              </div>
+              <div class="github-stat-box">
+                <div class="github-stat-num" id="gh-followers-count">--</div>
+                <div class="github-stat-lbl">Followers</div>
+              </div>
+            </div>
+            <a href="https://github.com/pravin441" class="btn btn-primary btn-sm" target="_blank" rel="noopener noreferrer">
+              <svg class="icon icon-sm" aria-hidden="true"><use href="#i-github"/></svg>
+              Visit GitHub Profile
+            </a>
+          </aside>
+
+          <div class="github-repos-grid" id="github-repos-grid" aria-live="polite">
+            <!-- Populated via live GitHub API with verified static fallback -->
+            <div class="card repo-card" aria-hidden="true">
+              <div class="skeleton" style="height:20px;width:55%"></div>
+              <div class="skeleton" style="height:40px;width:100%"></div>
+              <div class="skeleton" style="height:16px;width:40%"></div>
+            </div>
+            <div class="card repo-card" aria-hidden="true">
+              <div class="skeleton" style="height:20px;width:55%"></div>
+              <div class="skeleton" style="height:40px;width:100%"></div>
+              <div class="skeleton" style="height:16px;width:40%"></div>
+            </div>
           </div>
-          <a class="btn btn-primary" href="assets/resume/Pravin-Sharma-Resume.pdf" download>Download Resume (PDF)</a>
         </div>
       </div>
     </section>
-    
-    
-    
-    <!-- CONTACT -->
+
+    <!-- RESUME CTA BANNER -->
+    <section id="resume" class="section section-alt" style="padding:3rem 0">
+      <div class="container">
+        <div class="card resume-cta-card reveal">
+          <div>
+            <h2>Need a concise <span class="gradient-text">Resume</span> copy?</h2>
+            <p>Download my one-page PDF resume covering education, Civora Nexus internship, MERN projects, and technical skills.</p>
+          </div>
+          <a class="btn btn-primary" href="assets/resume/Pravin_Resume.pdf" download="Pravin_Sharma_Resume.pdf" data-resume-download>
+            <svg class="icon icon-sm" aria-hidden="true"><use href="#i-download"/></svg>
+            Download Resume (PDF)
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT SECTION -->
     <section id="contact" class="section">
       <div class="container">
-        <h2 class="section-title">Contact <span class="gradient-text">Me</span></h2>
-        <div class="contact-grid">
+        <header class="section-header reveal">
+          <span class="section-eyebrow">Get In Touch</span>
+          <h2 class="section-title">Contact <span class="gradient-text">Me</span></h2>
+          <p class="section-subtitle">
+            Open to conversations about internships, full-stack opportunities, and collaborative web projects.
+          </p>
+        </header>
 
-          <div class="tile contact-tile">
-            <p>Open to conversations about internships, projects and full-stack roles. Reach out:</p>
-            <ul class="contact-links">
-              <li><span class="tile-label">Email</span><a href="mailto:ps3400486@gmail.com">ps3400486@gmail.com</a></li>
-              <li><span class="tile-label">LinkedIn</span><a href="https://www.linkedin.com/in/pravin-sharma-9a2817315/" target="_blank" rel="noopener">linkedin.com/in/pravin-sharma-9a2817315</a></li>
-              <li><span class="tile-label">GitHub</span><a href="https://github.com/pravin441" target="_blank" rel="noopener">github.com/pravin441</a></li>
-              <li><span class="tile-label">Location</span><span>Surat, Gujarat, India</span></li>
-            </ul>
+        <div class="contact-grid">
+          <div class="card contact-info-card reveal">
+            <p>
+              Prefer direct outreach? Copy my email or connect with me on LinkedIn and GitHub.
+            </p>
+            <div class="contact-list">
+              <div class="contact-item">
+                <div class="contact-item-main">
+                  <span class="card-label">Email</span>
+                  <a href="mailto:ps3400486@gmail.com">ps3400486@gmail.com</a>
+                </div>
+                <button type="button" class="copy-btn" data-copy="ps3400486@gmail.com">Copy</button>
+              </div>
+
+              <div class="contact-item">
+                <div class="contact-item-main">
+                  <span class="card-label">LinkedIn</span>
+                  <a href="https://www.linkedin.com/in/pravin-sharma-9a2817315/" target="_blank" rel="noopener noreferrer">linkedin.com/in/pravin-sharma-9a2817315</a>
+                </div>
+                <svg class="icon icon-sm" style="color:var(--text-secondary)" aria-hidden="true"><use href="#i-ext"/></svg>
+              </div>
+
+              <div class="contact-item">
+                <div class="contact-item-main">
+                  <span class="card-label">GitHub</span>
+                  <a href="https://github.com/pravin441" target="_blank" rel="noopener noreferrer">github.com/pravin441</a>
+                </div>
+                <svg class="icon icon-sm" style="color:var(--text-secondary)" aria-hidden="true"><use href="#i-ext"/></svg>
+              </div>
+
+              <div class="contact-item">
+                <div class="contact-item-main">
+                  <span class="card-label">Location</span>
+                  <span>Surat, Gujarat, India</span>
+                </div>
+              </div>
+            </div>
           </div>
 
-          <!-- Static-site form: sends through Web3Forms. Replace YOUR_ACCESS_KEY (free at web3forms.com). -->
-          <form class="tile contact-form" id="contact-form" action="https://api.web3forms.com/submit" method="POST" novalidate>
+          <!-- Static-site form via Web3Forms (replace YOUR_ACCESS_KEY with a live Web3Forms key) -->
+          <form class="card contact-form reveal" id="contact-form" action="https://api.web3forms.com/submit" method="POST" novalidate>
             <input type="hidden" name="access_key" value="YOUR_ACCESS_KEY" />
-            <input type="hidden" name="subject" value="New message from your portfolio" />
             <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true" />
 
-            <div class="field">
-              <label for="name">Name</label>
-              <input id="name" name="name" type="text" autocomplete="name" required minlength="2" maxlength="80" aria-describedby="name-error" />
-              <p class="field-error" id="name-error"></p>
+            <div class="form-row-2">
+              <div class="field">
+                <label for="name">Name</label>
+                <input id="name" name="name" type="text" placeholder="Your name" autocomplete="name" required minlength="2" maxlength="80" aria-describedby="name-error" />
+                <p class="field-error" id="name-error"></p>
+              </div>
+
+              <div class="field">
+                <label for="email">Email</label>
+                <input id="email" name="email" type="email" placeholder="you@example.com" autocomplete="email" required aria-describedby="email-error" />
+                <p class="field-error" id="email-error"></p>
+              </div>
             </div>
+
             <div class="field">
-              <label for="email">Email</label>
-              <input id="email" name="email" type="email" autocomplete="email" required aria-describedby="email-error" />
-              <p class="field-error" id="email-error"></p>
+              <label for="subject">Subject</label>
+              <input id="subject" name="subject" type="text" placeholder="Internship / Project inquiry" required minlength="3" maxlength="120" aria-describedby="subject-error" />
+              <p class="field-error" id="subject-error"></p>
             </div>
+
             <div class="field">
               <label for="message">Message</label>
-              <textarea id="message" name="message" rows="5" required minlength="10" maxlength="500" aria-describedby="message-error message-count"></textarea>
+              <textarea id="message" name="message" rows="5" placeholder="Tell me about the role, project, or opportunity..." required minlength="10" maxlength="500" aria-describedby="message-error message-count"></textarea>
               <div class="field-meta">
                 <p class="field-error" id="message-error"></p>
                 <p class="field-count" id="message-count">0 / 500</p>
               </div>
             </div>
-            <button type="submit" class="btn btn-primary">Send message</button>
-            <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
-          </form>
 
+            <div class="form-footer">
+              <button type="submit" class="btn btn-primary" id="submit-btn">
+                <svg class="icon icon-sm" aria-hidden="true"><use href="#i-mail"/></svg>
+                Send Message
+              </button>
+              <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
+            </div>
+          </form>
         </div>
       </div>
     </section>
-
   </main>
 
+  <!-- FOOTER -->
   <footer class="footer">
-    <div class="footer-inner">
-      <p>&copy; <span id="year">2026</span> Pravin Sharma. All rights reserved.</p>
-      <ul class="footer-links">
-        <li><a href="https://github.com/pravin441" target="_blank" rel="noopener">GitHub</a></li>
-        <li><a href="https://www.linkedin.com/in/pravin-sharma-9a2817315/" target="_blank" rel="noopener">LinkedIn</a></li>
-        <li><a href="#home">Back to top</a></li>
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <a href="#home" class="logo">
+          <span class="logo-mark" aria-hidden="true">PS</span>
+          <span class="logo-text">Pravin<span>.</span></span>
+        </a>
+        <p>&copy; <span id="year">2026</span> Pravin Sharma. Built in Surat, Gujarat, India.</p>
+      </div>
+
+      <ul class="footer-nav" aria-label="Footer navigation">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#experience">Experience</a></li>
+        <li><a href="#contact">Contact</a></li>
       </ul>
+
+      <div class="footer-right">
+        <a href="https://github.com/pravin441" class="social-pill" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
+          <svg class="icon icon-sm" aria-hidden="true"><use href="#i-github"/></svg>
+        </a>
+        <a href="https://www.linkedin.com/in/pravin-sharma-9a2817315/" class="social-pill" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+          <svg class="icon icon-sm" aria-hidden="true"><use href="#i-linkedin"/></svg>
+        </a>
+        <a href="#home" class="social-pill" aria-label="Back to top">
+          <svg class="icon icon-sm" aria-hidden="true"><use href="#i-arrow-up"/></svg>
+          Top
+        </a>
+      </div>
     </div>
   </footer>
+
+  <!-- FLOATING BACK-TO-TOP BUTTON -->
+  <button type="button" class="back-to-top" id="back-to-top" aria-label="Scroll back to top">
+    <svg class="icon" aria-hidden="true"><use href="#i-arrow-up"/></svg>
+  </button>
+
+  <!-- PROJECT DETAILS MODAL -->
+  <div class="modal-backdrop" id="project-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" aria-hidden="true">
+    <div class="modal-dialog">
+      <div class="modal-head">
+        <div>
+          <p class="card-label" id="modal-category">Project</p>
+          <h3 id="modal-title">Project Title</h3>
+          <p class="project-subtitle" id="modal-subtitle"></p>
+        </div>
+        <button type="button" class="modal-close" id="modal-close" aria-label="Close project details">
+          <svg class="icon icon-sm" aria-hidden="true"><use href="#i-close"/></svg>
+        </button>
+      </div>
+
+      <div class="modal-body">
+        <div>
+          <p class="modal-section-label">Overview</p>
+          <p id="modal-desc" style="color:var(--text-secondary);font-size:0.95rem"></p>
+        </div>
+
+        <div>
+          <p class="modal-section-label">Implemented Features</p>
+          <ul class="timeline-bullets" id="modal-features"></ul>
+        </div>
+
+        <div>
+          <p class="modal-section-label">Technologies</p>
+          <ul class="project-tech-list" id="modal-tech"></ul>
+        </div>
+
+        <div class="modal-note" id="modal-note" hidden></div>
+
+        <div class="project-actions" id="modal-actions"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST CONTAINER -->
+  <div class="toast-container" id="toast-container" aria-live="polite" aria-atomic="true"></div>
 
   <script src="script.js"></script>
 </body>
